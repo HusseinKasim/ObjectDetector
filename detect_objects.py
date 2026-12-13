@@ -2,7 +2,7 @@ import cv2
 from ultralytics import YOLO
 import torch
 
-# Use YOLO26m model
+# Use YOLO26x model
 MODEL="yolo26x.pt"
 
 # Load a COCO-pretrained object detection model
@@ -43,6 +43,7 @@ while True:
 
     # Show frame
     cv2.putText(annotated_frame, "FPS: " + f"{fps:.1f}", (0,30), cv2.FONT_HERSHEY_SIMPLEX, fontScale=1, color=(255,255,255), thickness=2)
+    cv2.putText(annotated_frame, "Device: " + f'{"GPU" if DEVICE==0 else "CPU"}', (180,30), cv2.FONT_HERSHEY_SIMPLEX, fontScale=1, color=(255,255,255), thickness=2)
     cv2.imshow('Webcam Stream', annotated_frame)
 
     # Press Esc to exit the loop
