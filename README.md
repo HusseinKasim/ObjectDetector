@@ -13,7 +13,9 @@ An object detection AI project that uses the YOLO26 model and OpenCV library to 
 - Displays FPS counter
 
 ## How to Run
-`pip install -r requirements.txt`
-`python3 -m detect_objects.py`
+```bash
+pip install -r requirements.txt
+python3 -m detect_objects.py
+```
 
 A window will open showing your connected webcam feed and the YOLO26 model's inference results. Press the Esc button to close the window and end the program.
