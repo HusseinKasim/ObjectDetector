@@ -1,4 +1,22 @@
 import cv2
+from ultralytics import YOLO
+import torch
+
+# Use YOLO26m model
+MODEL="yolo26x.pt"
+
+# Load a COCO-pretrained object detection model
+model = YOLO(MODEL)
+
+# Get available device
+def get_device():
+    # Enable CUDA if possible
+    if torch.cuda.is_available():
+       return 0
+    return "cpu"
+
+# Set available device
+DEVICE=get_device()
 
 # Start webcam stream
 cap = cv2.VideoCapture(0)
@@ -7,13 +25,25 @@ if not cap.isOpened():
     exit()
 
 while True:
+    # Read webcam stream
     ret, frame = cap.read()
     if not ret:
         print("Error: Could not read frame.")
         break
 
-    # Display the resulting frame
-    cv2.imshow('Webcam Stream', frame)
+    # Inference on webcam feed
+    results = model.predict(frame, device=DEVICE, conf=0.50, verbose=False)
+
+    # Disply class label, box, and confidence scores on frame
+    annotated_frame = results[0].plot()
+
+    # Calculate FPS
+    total_inference_time = results[0].speed['preprocess'] + results[0].speed['inference'] + results[0].speed['postprocess']
+    fps = 1000/total_inference_time
+
+    # Show frame
+    cv2.putText(annotated_frame, "FPS: " + f"{fps:.1f}", (0,30), cv2.FONT_HERSHEY_SIMPLEX, fontScale=1, color=(255,255,255), thickness=2)
+    cv2.imshow('Webcam Stream', annotated_frame)
 
     # Press Esc to exit the loop
     if cv2.waitKey(1) & 0xFF == ord('\x1b'):
@@ -22,6 +52,5 @@ while True:
 # Release the video capture object and close all windows
 cap.release()
 cv2.destroyAllWindows()
-
 
 
