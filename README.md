@@ -1,5 +1,5 @@
 # Object Detector
-An object detection AI project that uses the YOLO26 model and OpenCV library to predict objects in a live webcam feed
+An object detection AI project that uses a YOLO26 model and OpenCV library to predict objects in a live webcam feed
 
 ## Tech Stack
 - Programming Language: Python
@@ -9,7 +9,7 @@ An object detection AI project that uses the YOLO26 model and OpenCV library to 
 ## Features
 - Detects objects in a live webcam feed
 - Labels objects in a live webcam feed
-- Displays confidence value for the detected objects
+- Displays confidence values for the detected objects
 - Displays FPS counter
 
 ## How to Run
